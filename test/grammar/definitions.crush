@@ -1,0 +1,15 @@
+// SYNTAX TEST "source.crush" "fn and struct definitions name their item"
+fn add(a, b) {
+// <-- storage.type.function.crush
+// ^^^ entity.name.function.crush
+    return a + b
+//  ^^^^^^ keyword.control.crush
+}
+struct Point { x, y }
+// <------ storage.type.struct.crush
+//     ^^^^^ entity.name.type.struct.crush
+karya jod(a) { a }
+// <----- storage.type.function.crush
+//    ^^^ entity.name.function.crush
+let f = fn(x) { x }
+//      ^^ storage.type.crush

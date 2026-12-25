@@ -1,0 +1,35 @@
+// SYNTAX TEST "source.crush" "the lexer's keyword table"
+let mut n = 0
+// <--- storage.type.crush
+//  ^^^ storage.modifier.crush
+export capability net
+// <------ storage.modifier.crush
+//     ^^^^^^^^^^ storage.type.crush
+let p = new Point()
+//      ^^^ keyword.other.crush
+use lang python
+// <--- keyword.other.crush
+//  ^^^^ keyword.other.crush
+match v { case 1 => a, fallback => b }
+// <----- keyword.control.crush
+//        ^^^^ keyword.control.crush
+//                     ^^^^^^^^ keyword.control.crush
+async fn go() { await spawn work() }
+// <----- keyword.control.async.crush
+//              ^^^^^ keyword.control.async.crush
+//                    ^^^^^ keyword.control.async.crush
+manau x = sahi
+// <----- storage.type.crush
+//        ^^^^ constant.language.boolean.crush
+yadi x { farkau galat } natra { }
+// <---- keyword.control.crush
+//       ^^^^^^ keyword.control.crush
+//              ^^^^^ constant.language.boolean.crush
+//                      ^^^^^ keyword.control.crush
+设 y = 真
+// <- storage.type.crush
+//    ^ constant.language.boolean.crush
+let z = null
+//      ^^^^ constant.language.null.crush
+let t: int = 1
+//     ^^^ storage.type.primitive.crush
