@@ -52,6 +52,15 @@ npx @vscode/vsce package   # produces crush-lang-<version>.vsix
 
 Install the `.vsix` via VS Code's "Install from VSIX..." command, or `code --install-extension crush-lang-0.1.0.vsix`.
 
+## Testing the grammar
+
+```bash
+npm test   # runs test/grammar/*.crush through vscode-tmgrammar-test
+```
+
+Each fixture is Crush source with scope assertions in comments (`// ^^^ keyword.control.crush`).
+When the lexer's keyword table, operators or `@` forms change, add or update a fixture next to the grammar change.
+
 ## Provenance
 
 Not adapted from `crush-capsules/vscode-exosphere` — that extension (webview chat panel,

@@ -1,0 +1,17 @@
+// SYNTAX TEST "source.crush" "operators, word operators and lambdas"
+if a and not b or c { }
+//   ^^^ keyword.operator.logical.word.crush
+//       ^^^ keyword.operator.logical.word.crush
+//             ^^ keyword.operator.logical.word.crush
+let w = flags.and
+//            ^^^ - keyword.operator.logical.word.crush
+let s = xs |> map(|x| x * 2)
+//         ^^ keyword.operator.pipe.crush
+//                ^ punctuation.definition.parameters.lambda.crush
+//                  ^ punctuation.definition.parameters.lambda.crush
+let q = a || b && !c
+//        ^^ keyword.operator.logical.crush
+//             ^^ keyword.operator.logical.crush
+//                ^ keyword.operator.logical.crush
+let r = a == b
+//        ^^ keyword.operator.comparison.crush
