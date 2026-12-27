@@ -8,12 +8,12 @@
     { "include": "#polyglot-block" },
     { "include": "#annotations" },
     { "include": "#import-keywords" },
+    { "include": "#function-def" },
+    { "include": "#struct-def" },
     { "include": "#keywords" },
     { "include": "#constants" },
     { "include": "#numbers" },
     { "include": "#strings" },
-    { "include": "#function-def" },
-    { "include": "#struct-def" },
     { "include": "#function-call" },
     { "include": "#operators" },
     { "include": "#punctuation" }
@@ -33,11 +33,14 @@
     },
 
     "polyglot-block": {
-      "comment": "@python { ... } / @javascript { ... } / @bash { ... } — an opaque foreign-language body, string-aware brace counting at the lexer level (EXO-47). Highlight the @lang tag as a keyword/tag and leave the body to VS Code's embedded-language grammar injection if one is configured; otherwise it renders as plain text, which is still correct (it's opaque to Crush itself).",
-      "begin": "(@)(python3?|javascript|js|es6|ecmascript|node|bash|sh|rust)\\s*(?=\\{)",
+      "comment": "@python { ... } / @javascript { ... } / @bash { ... }, or any other @name that is not one of the lexer's IMPORT_KEYWORDS, optionally with a [deps] list and a -> outputs list before the brace (CRUSH-20/66, CRUSH-270) — an opaque foreign-language body, string-aware brace counting at the lexer level (EXO-47). Highlight the @lang tag as a keyword/tag and leave the body to VS Code's embedded-language grammar injection if one is configured; otherwise it renders as plain text, which is still correct (it's opaque to Crush itself).",
+      "begin": "(@)(?!(?:mcp|cap|lang|git|http|file|module|invariant|exhaustive-match-sites|errors|reads|writes|does-not-write|covers|relies-on|complexity|wip|temporary|decision|invalidates|must-call-before|must-call-after|kind)(?![A-Za-z0-9_-]))([A-Za-z_][A-Za-z0-9_-]*)\\s*(\\[[^\\]\\n]*\\])?\\s*(?:(->)\\s*(\\([^)\\n]*\\)|[A-Za-z_][A-Za-z0-9_]*))?\\s*(?=\\{)",
       "beginCaptures": {
         "1": { "name": "keyword.operator.at.crush" },
-        "2": { "name": "entity.name.tag.language.crush" }
+        "2": { "name": "entity.name.tag.language.crush" },
+        "3": { "name": "meta.dependencies.crush" },
+        "4": { "name": "keyword.operator.arrow.crush" },
+        "5": { "name": "variable.other.output.crush" }
       },
       "end": "(?<=\\})",
       "patterns": [
@@ -49,7 +52,7 @@
           "name": "meta.embedded.block.crush",
           "patterns": [
             { "include": "#polyglot-body-strings" },
-            { "match": "[^{}]+" },
+            { "match": "[^{}\"'`]+" },
             { "include": "#polyglot-block-nested" }
           ]
         }
@@ -63,7 +66,7 @@
       "endCaptures": { "0": { "name": "punctuation.section.embedded.end.crush" } },
       "patterns": [
         { "include": "#polyglot-body-strings" },
-        { "match": "[^{}]+" },
+        { "match": "[^{}\"'`]+" },
         { "include": "#polyglot-block-nested" }
       ]
     },
@@ -79,8 +82,8 @@
     },
 
     "annotations": {
-      "comment": "AI-native CAST annotations: @invariant, @decision, @wip, @temporary, @errors, @covers, @relies-on, @complexity, @module, @exhaustive-match-sites, @does-not-write, @writes, @reads, @must-call-before, @must-call-after, @invalidates. See crush-frontend's IMPORT_KEYWORDS/annotation lexer list.",
-      "match": "(@)(invariant|decision|wip|temporary|errors|covers|relies-on|complexity|module|exhaustive-match-sites|does-not-write|writes|reads|must-call-before|must-call-after|invalidates)\\b",
+      "comment": "AI-native CAST annotations: @invariant, @decision, @wip, @temporary, @errors, @covers, @relies-on, @complexity, @module, @exhaustive-match-sites, @does-not-write, @writes, @reads, @must-call-before, @must-call-after, @invalidates, @kind. See crush-frontend's IMPORT_KEYWORDS/annotation lexer list.",
+      "match": "(@)(invariant|decision|wip|temporary|errors|covers|relies-on|complexity|module|exhaustive-match-sites|does-not-write|writes|reads|must-call-before|must-call-after|invalidates|kind)(?![A-Za-z0-9_-])",
       "captures": {
         "1": { "name": "keyword.operator.at.crush" },
         "2": { "name": "storage.type.annotation.crush" }
@@ -99,8 +102,14 @@
     "keywords": {
       "patterns": [
         {
+          "comment": "The lexer's keyword table, with its Nepali, Chinese and Japanese aliases. case and fallback are contextual words inside a match.",
           "name": "keyword.control.crush",
-          "match": "\\b(if|else|while|for|in|match|case|try|catch|throw|break|continue|return)\\b"
+          "match": "\\b(if|yadi|如果|もし|else|natra|否则|それ以外|while|jaba_samma|只要|間|for|in|match|case|fallback|try|catch|throw|break|continue|return|farkau|返回|戻る)\\b"
+        },
+        {
+          "comment": "Word forms of && || !. After a dot they are plain names (obj.and), as in the lexer.",
+          "name": "keyword.operator.logical.word.crush",
+          "match": "(?<!\\.)\\b(and|or|not)\\b"
         },
         {
           "name": "keyword.control.async.crush",
@@ -108,15 +117,19 @@
         },
         {
           "name": "keyword.other.crush",
-          "match": "\\b(use|import)\\b"
+          "match": "\\b(use|import|lang|new)\\b"
         },
         {
           "name": "storage.type.crush",
-          "match": "\\b(let|struct|fn)\\b"
+          "match": "\\b(let|manau|设|させ|struct|fn|karya|函数|関数|capability)\\b"
+        },
+        {
+          "name": "storage.modifier.crush",
+          "match": "\\b(mut|export)\\b"
         },
         {
           "name": "storage.type.primitive.crush",
-          "match": "\\b(int|float|bool|string|null|any|void)\\b"
+          "match": "\\b(int|float|bool|string|any|void)\\b"
         }
       ]
     },
@@ -125,7 +138,7 @@
       "patterns": [
         {
           "name": "constant.language.boolean.crush",
-          "match": "\\b(true|false)\\b"
+          "match": "\\b(true|sahi|真|本当|false|galat|假|偽)\\b"
         },
         {
           "name": "constant.language.null.crush",
@@ -185,7 +198,7 @@
     },
 
     "function-def": {
-      "match": "\\b(fn)\\s+([A-Za-z_\\u00c0-\\uffff][A-Za-z0-9_\\u00c0-\\uffff]*)",
+      "match": "\\b(fn|karya|函数|関数)\\s+([A-Za-z_\\u00c0-\\uffff][A-Za-z0-9_\\u00c0-\\uffff]*)",
       "captures": {
         "1": { "name": "storage.type.function.crush" },
         "2": { "name": "entity.name.function.crush" }
@@ -216,8 +229,17 @@
           "match": "==|!=|<=|>=|<|>"
         },
         {
+          "name": "keyword.operator.pipe.crush",
+          "match": "\\|>"
+        },
+        {
           "name": "keyword.operator.logical.crush",
           "match": "&&|\\|\\||!"
+        },
+        {
+          "comment": "A lone | delimits lambda parameters: |a, b| { ... } (crush-ast #78).",
+          "name": "punctuation.definition.parameters.lambda.crush",
+          "match": "\\|"
         },
         {
           "name": "keyword.operator.assignment.crush",
@@ -226,10 +248,6 @@
         {
           "name": "keyword.operator.arithmetic.crush",
           "match": "\\*\\*|\\+|-|\\*|/|%"
-        },
-        {
-          "name": "keyword.operator.pipe.crush",
-          "match": "\\|>"
         }
       ]
     },

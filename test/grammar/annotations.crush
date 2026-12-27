@@ -1,0 +1,25 @@
+// SYNTAX TEST "source.crush" "@ annotations, @ imports and polyglot blocks"
+@kind(entity)
+// <- keyword.operator.at.crush
+//^^^ storage.type.annotation.crush
+@relies-on db
+// <- keyword.operator.at.crush
+//^^^^^^^^ storage.type.annotation.crush
+use @mcp fs
+//  ^ keyword.operator.at.crush
+//   ^^^ keyword.control.import.crush
+@python { print("}") }
+// <- keyword.operator.at.crush
+//^^^^^ entity.name.tag.language.crush
+//      ^ meta.embedded.block.crush punctuation.section.embedded.begin.crush
+//              ^^^ meta.embedded.block.crush string.quoted.double.embedded.crush
+@go[github.com/x/y] -> (a, b) { fmt.Println(1) }
+// <- keyword.operator.at.crush
+//^ entity.name.tag.language.crush
+// ^^^^^^^^^^^^^^^^ meta.dependencies.crush
+//                  ^^ keyword.operator.arrow.crush
+//                     ^^^^^^ variable.other.output.crush
+//                              ^^^^^^^^^^^^^^^^ meta.embedded.block.crush
+@decision "cache" { chose: lru }
+// <- keyword.operator.at.crush
+//^^^^^^^ storage.type.annotation.crush
